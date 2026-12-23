@@ -1,0 +1,22 @@
+﻿FUNCTION_BLOCK "SCL_Best_before_date"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Duration : Int := 0;
+   END_VAR
+
+   VAR_OUTPUT 
+      Best_before_date_Output : Int;
+   END_VAR
+
+   VAR_TEMP 
+      Error : Int;
+      System_Time_DT {InstructionName := 'DTL'; LibVersion := '1.0'} : DTL;
+   END_VAR
+
+
+BEGIN
+	#Error := RD_SYS_T(OUT => #System_Time_DT);
+	#Best_before_date_Output := #System_Time_DT.YEAR + #Duration;
+END_FUNCTION_BLOCK
+

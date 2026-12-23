@@ -1,0 +1,8 @@
+# TIA Portal temporary & cache directories
+IM/
+Logs/
+TMP/
+AdditionalFiles/
+System/
+*.tmp
+*.zap17
